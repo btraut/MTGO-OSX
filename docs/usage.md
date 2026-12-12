@@ -1,5 +1,7 @@
 # Settings and Data
 
+Drag the artwork or title at the top of the launcher to move it during setup or updates.
+
 Open **MTGO → Settings…** for appearance, behavior and runtime preferences.
 
 ## Keyboard Shortcuts
