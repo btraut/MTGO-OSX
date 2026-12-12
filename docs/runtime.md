@@ -111,7 +111,8 @@ Implementation: [DockController.swift](../src/Dock/DockController.swift) and [Wi
 | --- | --- |
 | `WINE_DOCK_OWNER_PID` | Scope distributed notifications to a native launcher PID. Without it, Wine uses ordinary application behavior. |
 | Game-process registration | Verify the executable against `wineLoader` in `runtime.json`; Wine's bootstrap shim is separate. |
-| Activation | Restore minimized game windows even when Wine is already active. |
+| Command-Tab | Raise the launcher during setup. Return focus to the running game when no native window is visible. |
+| Reopen | Restore minimized game windows even when Wine is already active. |
 | Close, Minimize and Zoom | Forward a fixed command set to Wine when the game has focus; native windows use AppKit actions. |
 | Menu-bar focus | Activate the native launcher, then return focus to Wine after AppKit confirms activation. Check current activation state to prevent loops. |
 
