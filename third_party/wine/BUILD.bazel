@@ -26,6 +26,7 @@ common_patches = [
     "patches/macos-keyboard-locale.patch",
     "patches/preserve-minimized-surface.patch",
     "patches/macos-main-thread-dispatch.patch",
+    "patches/macos-cocoa-startup.patch",
     "patches/macos-opengl-rectangles.patch",
     "patches/wine-vulkan-portability.patch",
 ]

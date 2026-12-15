@@ -1,0 +1,33 @@
+Decide whether to enter AppKit's event loop before releasing the startup thread.
+
+--- a/dlls/winemac.drv/cocoa_main.m
++++ b/dlls/winemac.drv/cocoa_main.m
+@@ -64,7 +64,7 @@
+ {
+     struct cocoa_app_startup_info* startup_info = info;
+     NSConditionLock* lock = startup_info->lock;
+-    BOOL created_app = FALSE;
++    BOOL created_app = FALSE, run_app;
+
+     @autoreleasepool
+     {
+@@ -82,6 +82,10 @@
+             startup_info->success = TRUE;
+         }
+
++        /* The waiting thread owns startup_info on its stack. It may return
++           as soon as we signal COCOA_APP_RUNNING. */
++        run_app = created_app && startup_info->success;
++
+         /* Retain the lock while we're using it, so macdrv_start_cocoa_app()
+            doesn't deallocate it in the middle of us unlocking it. */
+         [lock retain];
+@@ -90,7 +94,7 @@
+         [lock release];
+     }
+
+-    if (created_app && startup_info->success)
++    if (run_app)
+     {
+         @autoreleasepool
+         {
