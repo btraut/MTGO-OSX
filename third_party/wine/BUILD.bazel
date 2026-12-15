@@ -28,6 +28,7 @@ common_patches = [
     "patches/macos-main-thread-dispatch.patch",
     "patches/macos-opengl-rectangles.patch",
     "patches/wine-vulkan-portability.patch",
+    "patches/macos-dock-shortcuts.patch",
 ]
 
 native_library(
