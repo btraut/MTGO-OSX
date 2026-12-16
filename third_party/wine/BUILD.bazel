@@ -15,6 +15,7 @@ common_patches = [
     "patches/wbem-path-marshaling.patch",
     "patches/winmm-device-volume.patch",
     "patches/mtgo-card-art-crop.patch",
+    "patches/resampler-quality.patch",
     "patches/preserve-message-queue.patch",
     "patches/skip-startup-window.patch",
     "patches/aero-normal-color.patch",
