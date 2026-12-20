@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.4.2] - 2026-12-17
+
+### Fixed
+
+- Fix a startup race that could leave MTGO unresponsive to clicks and keyboard input after launch. ([#10](https://github.com/videre-project/MTGO-OSX/pull/10))
+- Fix MTGO reading zero volume on an unmuted audio device and skipping sound playback. ([#11](https://github.com/videre-project/MTGO-OSX/pull/11))
+- Support the Media Foundation audio resampler quality setting used by MTGO sound playback. ([#12](https://github.com/videre-project/MTGO-OSX/pull/12))
+
+### New Contributors
+
+- [@btraut](https://github.com/btraut) made their first contributions in [#10](https://github.com/videre-project/MTGO-OSX/pull/10), [#11](https://github.com/videre-project/MTGO-OSX/pull/11), and [#12](https://github.com/videre-project/MTGO-OSX/pull/12).
+
 ## [0.4.1] - 2026-12-05
 
 ### Fixed

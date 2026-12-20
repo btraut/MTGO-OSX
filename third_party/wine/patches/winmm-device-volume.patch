@@ -1,0 +1,32 @@
+Read the mixer volume when waveOutGetVolume receives a device ID.
+
+--- a/dlls/winmm/waveform.c
++++ b/dlls/winmm/waveform.c
+@@ -2887,7 +2887,27 @@
+
+     if(!out)
+         return MMSYSERR_INVALPARAM;
++
++    /* A device ID queries the shared mixer volume, independent of any
++       particular waveOut stream. The mixer exposes one level for both channels. */
++    if ((UINT_PTR)hWaveOut < waveOutGetNumDevs())
++    {
++        MIXERCONTROLDETAILS_UNSIGNED level;
++        MIXERCONTROLDETAILS control = {0};
++        MMRESULT result;
++
++        control.cbStruct = sizeof(control);
++        control.dwControlID = 0; /* volume */
++        control.cChannels = 1;
++        control.cbDetails = sizeof(level);
++        control.paDetails = &level;
++        result = mixerGetControlDetailsW((HMIXEROBJ)hWaveOut, &control,
++                MIXER_OBJECTF_WAVEOUT | MIXER_GETCONTROLDETAILSF_VALUE);
++        if (result == MMSYSERR_NOERROR)
++            *out = MAKELONG(level.dwValue, level.dwValue);
++        return result;
++    }
+
+     device = WINMM_GetDeviceFromHWAVE((HWAVE)hWaveOut);
+
+     if(!WINMM_ValidateAndLock(device))
