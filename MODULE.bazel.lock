@@ -141,7 +141,7 @@
         "bzlTransitiveDigest": "W3Qu92ZFrMMmnGJLxATuzlZlgFD4WgX/GtqefgoXcDo=",
         "usagesDigest": "ZhxDteOsqWQAcUjZnt771f8a1Z0rJMFeviBDUXN+FGg=",
         "recordedFileInputs": {
-          "@@//third_party/sources.lock.json": "1b492398147f81d415e070d247593ceca07bb7d6dc8abac6363049f9c500d078"
+          "@@//third_party/sources.lock.json": "b1fadae7c2e5f68d8ddb4e5726adbb454f63486371210bb681893c4018eace0d"
         },
         "recordedDirentsInputs": {},
         "envVariables": {},
@@ -348,18 +348,18 @@
             "repoRuleId": "@@//third_party:repositories.bzl%pinned_source",
             "attributes": {
               "url": "https://github.com/alexhohn/DXVK-macOS/releases/download/v1.10.3-metal-d3d9-1/dxvk-macOS-async-v1.10.3-metal-d3d9-1.tar.gz",
-              "sha256": "732315b198085c915842334a811c311332ca3693a629f0fbb682f68b7944bf73",
-              "revision": "91fdf8921a5ff519230cc0fe724f1c4d65ff55f1",
+              "sha256": "83ef5fd0357bcb5a5ca0dd8eced5d3707057be0f99b43f87c4ca0984d71a4036",
+              "revision": "ffbf211d1b105e70be0f13bde5334a3509f6bd0b",
               "strip_prefix": "dxvk-macOS-async-v1.10.3-metal-d3d9-1"
             }
           },
           "mtgo_dxvk_x86_64_source": {
             "repoRuleId": "@@//third_party:repositories.bzl%pinned_source",
             "attributes": {
-              "url": "https://github.com/alexhohn/DXVK-macOS/archive/91fdf8921a5ff519230cc0fe724f1c4d65ff55f1.tar.gz",
-              "sha256": "c77df2ea94ab2756c2ca1bd9c586a4f2d0934bec5bc8888bc21f0bf1ed9bddb3",
-              "revision": "91fdf8921a5ff519230cc0fe724f1c4d65ff55f1",
-              "strip_prefix": "DXVK-macOS-91fdf8921a5ff519230cc0fe724f1c4d65ff55f1"
+              "url": "https://github.com/alexhohn/DXVK-macOS/archive/ffbf211d1b105e70be0f13bde5334a3509f6bd0b.tar.gz",
+              "sha256": "ba7a3dd345e6eb217603bb2b502f4d1404c801b5cd55feaa08e0704ec86a6b3f",
+              "revision": "ffbf211d1b105e70be0f13bde5334a3509f6bd0b",
+              "strip_prefix": "DXVK-macOS-ffbf211d1b105e70be0f13bde5334a3509f6bd0b"
             }
           },
           "mtgo_llvm_mingw_linux_arm64": {
