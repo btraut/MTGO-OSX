@@ -57,8 +57,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation {
       .receive(on: RunLoop.main).sink { [weak self] _ in self?.activateGameIfReady() }
       .store(in: &subscriptions)
 
-    // @Published emits before storage changes; presentation also reads session.state.
-    session.$state.dropFirst().receive(on: RunLoop.main).sink { [weak self] state in
+    // Deliver after @Published updates storage, even in AppKit's deferred quit modal loop.
+    session.$state.dropFirst().receive(on: DispatchQueue.main).sink { [weak self] state in
       self?.updatePresentation(for: state)
     }.store(in: &subscriptions)
 
@@ -232,13 +232,14 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation {
       gamePresented = false
     }
 
-    // Let the normal run loop deliver session cleanup before asking AppKit to quit.
+    // Complete AppKit's deferred quit only after session cleanup has finished.
     if pendingTermination {
       if case .stopFailed = state {
         pendingTermination = false
+        NSApplication.shared.reply(toApplicationShouldTerminate: false)
         launcher.show()
       } else if !state.isBusy {
-        NSApplication.shared.terminate(nil)
+        NSApplication.shared.reply(toApplicationShouldTerminate: true)
       }
       return
     }
@@ -397,10 +398,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation {
       reopenAfterExit = false
       hideClosingSession()
       pendingTermination = true
-      return .terminateCancel
+      return .terminateLater
     }
 
-    if pendingTermination || confirmingQuit { return .terminateCancel }
+    if pendingTermination { return .terminateLater }
+    if confirmingQuit { return .terminateCancel }
 
     // The game may own keyboard focus when Quit arrives. Keep it on the native alert.
     confirmingQuit = true
@@ -418,9 +420,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation {
       return .terminateCancel
     }
 
-    // terminateLater spins a modal loop that can block the main-actor shutdown task.
+    // Session cleanup may have finished while the alert was open.
+    guard session.isBusy else { return .terminateNow }
     pendingTermination = true
     session.stop()
-    return .terminateCancel
+    return .terminateLater
   }
 }
