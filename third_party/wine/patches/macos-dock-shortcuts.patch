@@ -10,12 +10,12 @@ Route menu shortcuts while the MTGO game owns keyboard focus.
  static NSString* const WineAppDockProxyReady = @"WineAppDockProxyReady";
  static NSString* const WineAppDockProxyActivated = @"WineAppDockProxyActivated";
  static NSString* const WineAppDockProxyWindowClosed = @"WineAppDockProxyWindowClosed";
-@@ -1946,6 +1947,51 @@
+@@ -1946,6 +1947,68 @@
          }
      }
 
 +    /* Wine has keyboard focus while the native launcher owns the application menu.
-+       Handle only its window shortcuts before Command is mapped to Windows Ctrl. */
++       Leave editing shortcuts and additional modifiers to Wine. */
 +    - (BOOL) handleDockShortcut:(NSEvent*)event
 +    {
 +        NSEventModifierFlags modifiers = NSEventModifierFlagCommand | NSEventModifierFlagShift |
@@ -34,16 +34,33 @@ Route menu shortcuts while the MTGO game owns keyboard focus.
 +        NSString* command;
 +        switch ([key characterAtIndex:0])
 +        {
-+            case 'w':
-+            case 'm':
-+                if (!event.isARepeat) [window requestWindowAction:[key isEqualToString:@"w"] ? @"close" : @"minimize"];
-+                return YES;
++            case 'w': command = @"close"; break;
++            case 'm': command = @"minimize"; break;
++            case 'h': command = @"hide"; break;
 +            case 'q': command = @"quit"; break;
 +            case ',': command = @"settings"; break;
 +            case '0': command = @"showGame"; break;
 +            default: return NO;
 +        }
 +        if (event.isARepeat) return YES;
++
++        /* Wine already mapped Command-down to Ctrl. Release it before focus can leave
++           and replace the flags replayed when the window becomes key again. */
++        NSEventModifierFlags commandMask = NSEventModifierFlagCommand | NX_DEVICELCMDKEYMASK | NX_DEVICERCMDKEYMASK;
++        self.lastFlagsChanged = [NSEvent keyEventWithType:NSEventTypeFlagsChanged
++                                                 location:event.locationInWindow
++                                            modifierFlags:event.modifierFlags & ~commandMask
++                                                timestamp:event.timestamp
++                                             windowNumber:window.windowNumber
++                                                  context:nil characters:@"" charactersIgnoringModifiers:@""
++                                                isARepeat:NO keyCode:kVK_Command];
++        [window flagsChanged:self.lastFlagsChanged];
++
++        if ([command isEqualToString:@"close"] || [command isEqualToString:@"minimize"])
++        {
++            [window requestWindowAction:command];
++            return YES;
++        }
 +
 +        if (@available(macOS 14.0, *))
 +        {
@@ -62,7 +79,7 @@ Route menu shortcuts while the MTGO game owns keyboard focus.
      // Returns TRUE if the event was handled and caller should do nothing more
      // with it.  Returns FALSE if the caller should process it as normal and
      // then call -didSendEvent:.
-@@ -1953,6 +1999,9 @@
+@@ -1953,6 +2016,9 @@
      {
          BOOL ret = FALSE;
          NSEventType type = [anEvent type];

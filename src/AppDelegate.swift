@@ -39,7 +39,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation {
     dock.handleCommand = { [weak self] command in
       guard let self, self.session.isRunning, !self.pendingTermination, NSApp.modalWindow == nil else { return }
       switch command {
-      case .quit: NSApp.terminate(nil)
+      case .quit:
+        // Leave the main queue free to finish shutdown during AppKit's termination loop.
+        RunLoop.main.perform { NSApp.terminate(nil) }
+      case .hide: NSApp.hide(nil)
       case .settings: self.showSettings()
       case .showGame: self.showGameWindow()
       }

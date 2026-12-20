@@ -8,7 +8,7 @@ final class DockController {
   }
 
   enum AppCommand: String {
-    case quit, settings, showGame
+    case quit, hide, settings, showGame
   }
 
   var handleCommand: ((AppCommand) -> Void)?
