@@ -360,11 +360,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation {
     // Command-Tab activates the Dock owner without sending a reopen event.
     guard !dock.finishActivation(), !pendingTermination else { return }
 
-    if gamePresented {
-      activateGameIfReady()
-    } else if launcher.window?.isVisible == true {
+    if launcher.window?.isVisible == true {
       // Raise the borderless progress window without putting it above Settings.
       NSApplication.shared.arrangeInFront(nil)
+    } else if gamePresented {
+      activateGameIfReady()
     }
   }
 
